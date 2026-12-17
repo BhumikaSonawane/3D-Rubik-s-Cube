@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Rubik's Cube - Small Size</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="scene">
+    <div class="cube" id="rubiks-cube"></div>
+  </div>
+
+  <div class="controls">
+    <!-- Layer Rotation Buttons -->
+    <button onclick="rotateLayer('x', 0)">X0</button>
+    <button onclick="rotateLayer('x', 1)">X1</button>
+    <button onclick="rotateLayer('x', 2)">X2</button>
+
+    <button onclick="rotateLayer('y', 0)">Y0</button>
+    <button onclick="rotateLayer('y', 1)">Y1</button>
+    <button onclick="rotateLayer('y', 2)">Y2</button>
+
+    <button onclick="rotateLayer('z', 0)">Z0</button>
+    <button onclick="rotateLayer('z', 1)">Z1</button>
+    <button onclick="rotateLayer('z', 2)">Z2</button>
+
+    <button id="solve-btn">Auto Solve</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

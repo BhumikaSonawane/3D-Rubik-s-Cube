@@ -1,0 +1,91 @@
+/* General layout */
+body, html {
+  margin: 0;
+  padding: 0;
+  background: #121212;
+  font-family: Arial, sans-serif;
+  color: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+
+.scene {
+  width: 180px;
+  height: 180px;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cube {
+  width: 180px;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin 30s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes spin {
+  0%   { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+.cubie {
+  width: 58px;
+  height: 58px;
+  position: absolute;
+  transform-style: preserve-3d;
+  box-sizing: border-box;
+  border: 1px solid #2b2b2b;
+  transition: transform 0.6s ease-in-out;
+}
+
+.face {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  backface-visibility: hidden;
+  opacity: 0.95;
+  border: 1px solid #000;
+}
+
+/* Faces */
+.front  { transform: translateZ(29px); background: red; }
+.back   { transform: rotateY(180deg) translateZ(29px); background: orange; }
+.left   { transform: rotateY(-90deg) translateZ(29px); background: blue; }
+.right  { transform: rotateY(90deg) translateZ(29px); background: green; }
+.top    { transform: rotateX(90deg) translateZ(29px); background: white; }
+.bottom { transform: rotateX(-90deg) translateZ(29px); background: yellow; }
+
+/* Bottom control buttons */
+.controls {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #222;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+}
+
+button {
+  padding: 6px 10px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #666;
+}
